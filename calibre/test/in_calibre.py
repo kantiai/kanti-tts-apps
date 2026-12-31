@@ -61,7 +61,7 @@ def check(gui):
         with open(path, "rb") as f:
             mi = get_metadata(f, path.rpartition(".")[2])
         mi.title = "A Day: Tea & Trains" + (" (Word)" if path == docx else "")
-        (book_id, _), = db.add_books([(mi, {path.rpartition(".")[2].upper(): path})])[0]
+        book_id = db.add_books([(mi, {path.rpartition(".")[2].upper(): path})])[0][0]
         ids.append(book_id)
     gui.library_view.model().books_added(len(ids))
     gui.library_view.select_rows(ids)
