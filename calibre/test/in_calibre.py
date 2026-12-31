@@ -41,8 +41,8 @@ def check(gui):
     action = gui.iactions["Kanti Tiny Audiobook"]
     assert not action.qaction.icon().isNull(), "no icon"
     voice = Voice(library(lambda n: action.load_resources([n]).get(n), os.path.join(cache_dir(), "kanti-tts")))
-    say = open(os.path.join(HERE, "sentences.txt"), encoding="utf-8").read().splitlines()
-    want = open(os.path.join(HERE, "expected.txt")).read().split("\n")
+    say = open(os.path.join(HERE, "..", "..", "test", "sentences.txt"), encoding="utf-8").read().splitlines()
+    want = open(os.path.join(HERE, "..", "..", "test", "expected.txt")).read().split("\n")
     for i, line in enumerate(say):
         pcm = voice.say(line)
         assert want[i] == f"{i + 1} {len(pcm) // 2} {fnv(pcm)}", line
