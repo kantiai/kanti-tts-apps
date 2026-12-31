@@ -53,7 +53,9 @@ end
 
 -- "Ana: hello https://..." is read as "Ana says hello link".
 local function tidy(line)
-  local s = line:gsub("%c", " "):gsub("https?://%S+", "link"):gsub("(%S)%1%1%1+", "%1%1"):gsub("%s+", " "):match("^%s*(.-)%s*$")
+  local s = line:gsub("%c", " "):gsub("https?://%S+", "link"):gsub("%s+", " "):match("^%s*(.-)%s*$")
+  local n
+  repeat s, n = s:gsub("([%a%p])%1%1", "%1%1") until n == 0 -- "looooool" is "lool", 1000 stays 1000
   if cfg.names then s = s:gsub("^([%w_%-]+):%s+", "%1 says, ") else s = s:gsub("^[%w_%-]+:%s+", "") end
   if #s > cfg.most then s = s:sub(1, cfg.most):gsub("%s+%S*$", "") end
   return s

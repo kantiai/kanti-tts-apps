@@ -2,22 +2,16 @@
 # The real Audacity 3: labels are made, spoken at their places, and the mix is exported by Audacity itself.
 set -eu
 APP="$(CDPATH= cd -- "$1" && pwd)"; OUT="$(mkdir -p "$2" && CDPATH= cd -- "$2" && pwd)"; HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"; AU="$3"
-mkdir -p "$HOME/.config/audacity"
-cat > "$HOME/.config/audacity/audacity.cfg" <<'C'
-PrefsVersion=1.1.1r1
-[GUI]
-ShowSplashScreen=0
-[Module]
-mod-script-pipe=1
-[ModulePath]
-mod-script-pipe=/
-[Update]
-DefaultUpdatesChecking=0
-UpdateNoticeShown=1
-C
+CFG="$HOME/.config/audacity/audacity.cfg"; PIPE=/tmp/audacity_script_pipe.to.$(id -u)
 export DISPLAY=:9; Xvfb :9 -screen 0 1280x760x24 > /dev/null 2>&1 & sleep 2; openbox > /dev/null 2>&1 & sleep 1
+# First start: Audacity shows its welcome questions and finds the module. Second start: the module is on.
+"$AU" > "$OUT/first.log" 2>&1 & A=$!
+for i in $(seq 40); do xdotool search --name "App updates" > /dev/null 2>&1 && break; sleep 1; done; sleep 2
+xdotool key Return; sleep 3; import -window root "$OUT/first.png"; xdotool key ctrl+q; sleep 4; kill $A 2> /dev/null || true; sleep 1
+grep -n "script-pipe" "$CFG"
+sed -i 's/^mod-script-pipe=[0-9]$/mod-script-pipe=1/' "$CFG"; grep -q "^mod-script-pipe=1" "$CFG"
 "$AU" > "$OUT/audacity.log" 2>&1 & A=$!
-for i in $(seq 40); do [ -e /tmp/audacity_script_pipe.to.$(id -u) ] && break; sleep 1; done; sleep 4
+for i in $(seq 40); do [ -e $PIPE ] && break; sleep 1; done; sleep 4
 import -window root "$OUT/start.png"
 cat > "$OUT/labels.py" <<'P'
 import sys

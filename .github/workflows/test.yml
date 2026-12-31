@@ -81,7 +81,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: files, path: dist }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb openbox imagemagick ffmpeg libasound2t64 libgtk-3-0t64 libfuse2t64 pulseaudio libportaudio2 >/dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb openbox xdotool imagemagick ffmpeg libasound2t64 libgtk-3-0t64 libfuse2t64 pulseaudio libportaudio2 >/dev/null
           curl -sfL -o au.AppImage https://github.com/audacity/audacity/releases/download/Audacity-3.7.5/audacity-linux-3.7.5-x64-22.04.AppImage; chmod +x au.AppImage; ./au.AppImage --appimage-extract >/dev/null
           pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=out
           (cd dist; unzip -q Kanti-Audacity*.zip); sh audacity/test/test.sh dist/Kanti-Audacity out squashfs-root/AppRun

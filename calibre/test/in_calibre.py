@@ -37,7 +37,7 @@ def check(gui):
     from calibre.constants import cache_dir, numeric_version
     from calibre_plugins.kanti_tts.voice import Voice, library
 
-    print("calibre", numeric_version, sys.platform)
+    print("calibre", numeric_version, sys.platform, flush=True)
     action = gui.iactions["Kanti Tiny Audiobook"]
     assert not action.qaction.icon().isNull(), "no icon"
     voice = Voice(library(lambda n: action.load_resources([n]).get(n), os.path.join(cache_dir(), "kanti-tts")))
@@ -88,7 +88,7 @@ def finish(folder):
 
 
 def main():
-    from calibre.gui2.main import main as window
+    from calibre.gui2.main import GuiRunner, main as window
     from qt.core import QTimer
 
     state = {"n": 0}
@@ -99,7 +99,7 @@ def main():
         gui = get_gui()
         state["n"] += 1
         try:
-            if state["n"] > 240:
+            if state["n"] > 180:
                 raise RuntimeError("too slow")
             if gui is None or not gui.isVisible():
                 return
@@ -123,9 +123,15 @@ def main():
             sys.stderr.flush()
             os._exit(1)
 
-    timer = QTimer()
-    timer.timeout.connect(tick)
-    QTimer.singleShot(3000, lambda: timer.start(1000))
+    begin = GuiRunner.start_gui
+
+    def start_gui(self, *args):  # A timer only runs once calibre has its own application object.
+        begin(self, *args)
+        self.test_timer = QTimer(self)
+        self.test_timer.timeout.connect(tick)
+        self.test_timer.start(1000)
+
+    GuiRunner.start_gui = start_gui
     window(["calibre", "--with-library", os.path.join(out, "library")])
 
 
