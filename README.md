@@ -2,7 +2,7 @@
 
 OBS reads your chat on stream. calibre turns a book into an audiobook. LibreOffice reads your letter back to you. All with one small English voice, 254 KB, on your own computer: no account, no API key, no network request when it speaks.
 
-![OBS, calibre and LibreOffice with the voice](preview.png)
+![calibre with the Make audiobook button](preview.png)
 
 **[Hear it first](https://kantiai.com/?utm_source=github&utm_medium=listing)**: type a sentence and listen in your browser.
 
