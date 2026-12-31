@@ -55,7 +55,8 @@ jobs:
           else choco install calibre -y --no-progress | tail -3; export PATH="/c/Program Files/Calibre2:$PATH"; fi
           calibre-customize -a dist/kanti-calibre-1.0.2.zip
           calibre-debug -c "from calibre.gui2 import gprefs, dynamic; gprefs['ask_for_plugin']=False; from calibre.utils.config import prefs; prefs['installation_uuid']='x'; dynamic.set('welcome_wizard_was_run', True); from calibre.gui2 import config; config['autolaunch_server']=False; gprefs['action-layout-toolbar']=['Add Books','Edit Metadata','Convert Books','View','Kanti Tiny Audiobook']"
-          timeout 240 calibre-debug calibre/test/in_calibre.py -- out
+          calibre-debug calibre/test/in_calibre.py -- out > calibre.log 2>&1 &
+          for i in $(seq 110); do sleep 2; grep -qE "^(PASS|Traceback)" calibre.log && break; done; sleep 2; cat calibre.log; grep -q "^PASS" calibre.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "calibre-${{ matrix.os }}", path: "out/*.png" }
