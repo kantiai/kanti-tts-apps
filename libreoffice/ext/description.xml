@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006"
+             xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="com.kantiai.kanti-tts"/>
+  <version value="1.0.2"/>
+  <display-name>
+    <name lang="en">Read Aloud with Kanti Tiny</name>
+  </display-name>
+  <publisher>
+    <name xlink:href="https://kantiai.com/?utm_source=libreoffice&amp;utm_medium=listing" lang="en">Kanti AI</name>
+  </publisher>
+  <extension-description>
+    <src xlink:href="pkg-desc/desc_en.txt" lang="en"/>
+  </extension-description>
+  <icon>
+    <default xlink:href="icons/icon-32.png"/>
+  </icon>
+  <platform value="all"/>
+</description>
