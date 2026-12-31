@@ -2,7 +2,7 @@
 <description xmlns="http://openoffice.org/extensions/description/2006"
              xmlns:xlink="http://www.w3.org/1999/xlink">
   <identifier value="com.kantiai.kanti-tts"/>
-  <version value="1.0.2"/>
+  <version value="1.0.3"/>
   <display-name>
     <name lang="en">Read Aloud with Kanti Tiny</name>
   </display-name>
