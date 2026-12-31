@@ -4,7 +4,7 @@ import re
 import shutil
 
 from calibre.constants import cache_dir
-from calibre.gui2 import choose_dir, error_dialog, info_dialog, open_local_file
+from calibre.gui2 import Dispatcher, choose_dir, error_dialog, info_dialog, open_local_file
 from calibre.gui2.actions import InterfaceAction
 from calibre.gui2.threaded_jobs import ThreadedJob
 from calibre.ptempfile import PersistentTemporaryDirectory
@@ -76,7 +76,7 @@ class KantiAction(InterfaceAction):
                 without.append(mi.title)
                 continue
             job = ThreadedJob("kanti-audiobook", "Audiobook of " + mi.title, make_audiobook,
-                              (lib, db.format_abspath(book, has[0]), os.path.join(folder, safe(mi.title))), {}, self.done)
+                              (lib, db.format_abspath(book, has[0]), os.path.join(folder, safe(mi.title))), {}, Dispatcher(self.done))  # Back in the window's own thread.
             self.gui.job_manager.run_threaded_job(job)
         if without:
             error_dialog(self.gui, "No text", "These books have no format with text: " + ", ".join(without), show=True)
