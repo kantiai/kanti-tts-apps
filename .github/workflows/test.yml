@@ -49,7 +49,7 @@ jobs:
       - shell: bash
         run: |
           if [ $RUNNER_OS = Linux ]; then
-            sudo apt-get update -qq; sudo apt-get install -y -qq xvfb openbox libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libnss3 >/dev/null
+            sudo apt-get update -qq; sudo apt-get install -y -qq xvfb openbox libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libnss3 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-xinerama0 libxcb-randr0 libxcb-shape0 libxcb-render-util0 libxcb-xkb1 libxcb-util1 libxcb-xinput0 libasound2t64 libxcomposite1 libxdamage1 libxtst6 >/dev/null
             curl -sfL https://download.calibre-ebook.com/linux-installer.sh | sh /dev/stdin install_dir=$RUNNER_TEMP isolated=y > /dev/null; export PATH=$RUNNER_TEMP/calibre:$PATH
             export DISPLAY=:9; Xvfb :9 -screen 0 1200x720x24 >/dev/null 2>&1 & sleep 2; export DISPLAY=:9 LANG=en_US.UTF-8; openbox >/dev/null 2>&1 & sleep 1
           else choco install calibre -y --no-progress | tail -3; export PATH="/c/Program Files/Calibre2:$PATH"; fi
@@ -114,7 +114,7 @@ jobs:
         with: { name: files, path: dist }
       - uses: LABSN/sound-ci-helpers@v1
       - shell: bash
-        run: curl -sfL -o nvda.exe https://github.com/nvaccess/nvda/releases/download/release-${{ matrix.v }}/nvda_${{ matrix.v }}.exe; ls -l nvda.exe
+        run: curl -sfL -o nvda.exe https://github.com/nvaccess/nvda/releases/download/release-${{ matrix.v }}/nvda_${{ matrix.v }}.exe; choco install ffmpeg -y --no-progress | tail -2
       - shell: pwsh
         run: .\nvda\test\in_nvda.ps1
       - uses: actions/upload-artifact@v4
